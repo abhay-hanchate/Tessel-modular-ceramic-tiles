@@ -36,7 +36,7 @@ export function Scene({ onDark, onReady }: { onDark: (d: boolean) => void; onRea
       if (name === 'chosen') { w.air.set(glaze(s.glaze).air); w.paint(looks.solid(s.glaze), origin, 1.7) }
       if (name === 'vault') w.paint(looks.vault, null)
       if (name === 'wall') w.paint(looks.wall(s), origin, 0.9)
-      if (name === 'name') w.paint(looks.name(small ? ['TES', 'SEL'] : ['TESSEL'], small ? 42 : 80), origin, 1.6)
+      if (name === 'name') w.paint(looks.name(small ? ['TES', 'SEL'] : ['TESSEL'], small ? 40 : 80), origin, 1.6)
       w.setGrout(name === 'wall' ? s.grout : '#d9dfd6')
     }
     w.onLook = (n) => {

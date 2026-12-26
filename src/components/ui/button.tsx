@@ -12,7 +12,7 @@ const button = cva(
         solid: 'bg-(--ink) text-(--paper) hover:bg-(--ink-hover)',
         soft: 'bg-(--ink)/12 text-(--ink) hover:bg-(--ink)/22',
       },
-      size: { md: 'h-14 px-9 text-[1.0625rem]', sm: 'h-11 px-7 text-[0.9375rem]' },
+      size: { md: 'h-14 px-7 md:px-9 text-[1.0625rem]', sm: 'h-11 px-7 text-[0.9375rem]' },
     },
     defaultVariants: { tone: 'solid', size: 'md' },
   },
