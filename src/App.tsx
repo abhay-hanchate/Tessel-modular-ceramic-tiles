@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { Nav } from '@/components/Nav'
 import { Scene } from '@/components/Scene'
 import { startScroll } from '@/lib/motion'
+import { Hero } from '@/sections/Hero'
 
 export default function App() {
-  const [, setReady] = useState(false)
+  const [ready, setReady] = useState(false)
   const [dark, setDark] = useState(false)
   useEffect(startScroll, [])
 
@@ -13,6 +14,7 @@ export default function App() {
       <Scene onDark={setDark} onReady={() => setReady(true)} />
       <Nav dark={dark} />
       <main className="relative">
+        <Hero ready={ready} />
       </main>
     </>
   )
