@@ -355,7 +355,7 @@ export class World {
     // Air and light.
     this.airNow.lerp(this.air, 1 - Math.exp(-dt * 3.5))
     this.bg.setRGB(S.r, S.g, S.b, SRGBColorSpace).lerp(this.airNow, S.air)
-    const dark = this.bg.r * 0.21 + this.bg.g * 0.72 + this.bg.b * 0.07 < 0.13
+    const dark = this.bg.r * 0.21 + this.bg.g * 0.72 + this.bg.b * 0.07 < 0.19
     if (dark !== this.dark) this.onTone((this.dark = dark))
     const fog = this.scene.fog as Fog
     fog.color.copy(this.bg)
