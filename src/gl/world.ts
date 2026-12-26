@@ -188,7 +188,7 @@ export class World {
     const ratio = (this.word.geometry.parameters as { width: number }).width
     // On short, wide screens leave room above for the headline.
     const tall = wide / this.camera.aspect
-    this.word.scale.setScalar(Math.min((wide * 0.955) / ratio, tall * 0.36))
+    this.word.scale.setScalar(Math.min((wide * 0.955) / ratio, tall * 0.385))
   }
 
   private fovFor(f: number) {
@@ -230,11 +230,12 @@ export class World {
   frameWall(w: number, h: number, panel: { right: number; bottom: number }) {
     const M = 0.36 / 0.027 // world units per metre
     const tan = Math.tan((this.fovFor(34) * Math.PI) / 360)
-    const freeX = 1 - panel.right, freeY = 1 - panel.bottom
-    const seen = Math.max((h * M * 1.16) / freeY, (w * M * 1.1) / freeX / this.camera.aspect)
+    const freeX = 1 - panel.right, top = 92 / innerHeight // height of the navigation
+    const freeY = 1 - panel.bottom - top
+    const seen = Math.max((h * M * 1.08) / freeY, (w * M * 1.1) / freeX / this.camera.aspect)
     const py = seen / (2 * tan)
     const px = (panel.right / 2) * seen * this.camera.aspect
-    const pz = (panel.bottom / 2) * seen
+    const pz = ((panel.bottom - top) / 2) * seen
     for (const k of this.keys) if (k.el === '#build') Object.assign(k.s, { px, tx: px, py, pz: pz + 0.6, tz: pz })
   }
 
