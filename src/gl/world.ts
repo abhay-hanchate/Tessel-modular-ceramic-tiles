@@ -119,6 +119,9 @@ export class World {
 
     this.finish.uniforms.tDiffuse.value = this.frameTarget.texture
 
+    // Phones: stand further back at the end and leave room for the footer.
+    if (o.small) for (const k of this.keys) if (k.el === '#end') Object.assign(k.s, { py: 92, pz: k.s.pz + 9, tz: k.s.tz + 13 })
+
     this.resize()
     addEventListener('pointermove', this.onPointer, { passive: true })
     document.addEventListener('pointerleave', this.offPointer)
@@ -303,13 +306,19 @@ export class World {
     const px = this.pointerOn * (this.o.still ? 0 : 1)
     this.sway.x += (this.pointer.x * px * 0.35 - this.sway.x) * (1 - Math.exp(-dt * 3))
     this.sway.y += (this.pointer.y * px * 0.2 - this.sway.y) * (1 - Math.exp(-dt * 3))
-    c.position.set(S.px + this.sway.x, S.py + open * 13 + this.sway.y, S.pz + open * 9)
+    // On a tall screen the single tile is centred in the upper half, above the text.
+    const tall = Math.min(1, Math.max(0, (1 - c.aspect) * 2.4)) * S.hero
+    const side = S.px * (1 - tall)
+    c.position.set(side + this.sway.x, S.py + open * 13 + this.sway.y, S.pz + open * 9)
     c.up.copy(UP)
-    c.lookAt(S.tx, S.ty - open * 5, S.tz + open * 8)
+    c.lookAt(S.tx * (1 - tall), S.ty - open * 5, S.tz + open * 8)
     if (S.roll) c.rotateZ(S.roll)
     const fov = this.fovFor(S.fov)
-    if (Math.abs(c.fov - fov) > 0.001 || c.aspect !== this.aspect) {
+    if (Math.abs(c.fov - fov) > 0.001 || c.aspect !== this.aspect || tall !== this.tall) {
       c.fov = fov
+      this.tall = tall
+      if (tall) c.setViewOffset(1000 * c.aspect, 1000, 0, 150 * tall, 1000 * c.aspect, 1000)
+      else c.clearViewOffset()
       this.aspect = c.aspect
       c.updateProjectionMatrix()
     }
@@ -336,7 +345,7 @@ export class World {
       const e = S.hero
       g.position.set(home.x + (S.hx - home.x) * e, S.hy * e, -home.y + (S.hz + home.y) * e)
       g.rotation.set(S.rx * e, home.rot + (S.ry - home.rot) * e + (this.o.still ? 0 : Math.sin(time * 0.4) * 0.05 * e), S.rz * e)
-      g.scale.setScalar(1 + (S.hs - 1) * e)
+      g.scale.setScalar(1 + (S.hs * (1 - tall * 0.34) - 1) * e)
       H.explode(S.explode, this.o.still ? 0 : time)
       H.uniforms.uFire.value = S.fire
       H.uniforms.uHeat.value = S.heat
@@ -393,6 +402,7 @@ export class World {
   private sway = new Vector2()
   private tmp = new Vector3()
   private aspect = 0
+  private tall = 0
 
   /** Give up resolution before giving up smoothness. */
   private tune(ms: number) {
