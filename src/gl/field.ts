@@ -84,13 +84,15 @@ export class Field {
   }
 
   /** Repaint tiles; the change spreads from `origin` as a travelling wave of flips. */
-  paint(look: Look, origin: { x: number; y: number } | null = { x: 0, y: 0 }, spread = 1.5) {
+  paint(look: Look, origin: { x: number; y: number } | null = { x: 0, y: 0 }, spread = 1.5, instant = false) {
     const now = this.uniforms.uTime.value as number
     this.tiles.forEach((t, i) => {
       const next = look(t, i)
       if (!next) return
+      if (instant) this.settle(i)
       const far = origin ? Math.hypot(t.x - origin.x, t.y - origin.y) / this.radius : 0
-      this.set(i, next, origin ? now + far * spread + this.rand[i] * 0.12 : -99)
+      this.set(i, next, origin && !instant ? now + far * spread + this.rand[i] * 0.12 : -99)
+      if (instant) this.settle(i)
     })
     this.flush()
   }
@@ -98,6 +100,13 @@ export class Field {
   paintOne(i: number, next: Tile) {
     this.set(i, next, this.uniforms.uTime.value as number)
     this.flush()
+  }
+
+  /** Drop any history so the tile simply is its current colour. */
+  private settle(i: number) {
+    const { mesh, index } = this.slots[i]
+    const { from, to } = this.attrs[mesh]
+    for (let k = index * 4; k < index * 4 + 4; k++) from.array[k] = to.array[k]
   }
 
   private set(i: number, next: Tile, start: number) {
