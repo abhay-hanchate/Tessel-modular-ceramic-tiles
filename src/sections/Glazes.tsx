@@ -21,10 +21,10 @@ export function Glazes() {
         </div>
         <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
           <RadioGroup.Root value={id} aria-label="Glaze" onValueChange={(v) => { set({ glaze: v }); clink(0.9 + Math.random() * 0.4) }}
-            className="cut flex max-w-full flex-wrap gap-x-2 gap-y-1 bg-(--paper) py-3 pr-9 pl-9 transition-colors duration-700 md:gap-x-3">
+            className="cut grid w-full grid-cols-4 gap-x-4 gap-y-1 bg-(--paper) px-8 py-3 transition-colors duration-700 md:flex md:w-auto md:gap-x-3 md:px-9">
             {GLAZES.map((x) => (
               <RadioGroup.Item key={x.id} value={x.id} asChild>
-                <Swatch glaze={x} on={x.id === id} className="w-13 md:w-17" />
+                <Swatch glaze={x} on={x.id === id} className="w-full md:w-17" />
               </RadioGroup.Item>
             ))}
           </RadioGroup.Root>
