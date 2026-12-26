@@ -3,6 +3,7 @@ import { Nav } from '@/components/Nav'
 import { Scene } from '@/components/Scene'
 import { startScroll } from '@/lib/motion'
 import { Builder } from '@/sections/Builder'
+import { End } from '@/sections/End'
 import { Glazes } from '@/sections/Glazes'
 import { Hero } from '@/sections/Hero'
 import { Kiln } from '@/sections/Kiln'
@@ -31,6 +32,7 @@ export default function App() {
         <Rooms />
         <Builder />
         <Order />
+        <End ready={ready} />
       </main>
     </>
   )
