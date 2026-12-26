@@ -42,8 +42,8 @@ export const KEYS: Key[] = [
 
   // One tile leaves the floor and comes apart.
   { el: '#module', at: 0.12, look: 'plain', s: { px: -0.8, py: 17.6, pz: 6.4, tx: -0.8, ty: 12, tz: 0, fov: 30, roll: 0, drop: 34, hero: 1, rx: 0.1, ry: -0.5, hs: 1.5, fogN: 14, fogF: 44, key: 3 } },
-  { el: '#module', at: 0.62, s: { explode: 1, ry: 0.35, rx: 0.02, hs: 1.3, px: -1.5, tx: -1.5, py: 18.2, pz: 6.6 } },
-  { el: '#module', at: 1, s: { explode: 0, ry: 0.7, rx: 0.25, hs: 1.5, px: -1, tx: -1, py: 16.4, pz: 7.4 } },
+  { el: '#module', at: 0.62, s: { explode: 1, ry: 0.35, rx: 0.02, hs: 1.42, px: -1.2, tx: -1.2, py: 17.9, ty: 11.7, pz: 6.6 } },
+  { el: '#module', at: 1, s: { explode: 0, ry: 0.7, rx: 0.25, hs: 1.5, ty: 12, px: -1, tx: -1, py: 16.4, pz: 7.4 } },
 
   // Kiln.
   { el: '#kiln', at: 0, s: { explode: 0, fire: 0, heat: 0, ...rgb('#cdb9a8'), px: -1.7, tx: -1.7, py: 15.4, pz: 7.6, ry: 0.9, rx: 0.5, drop: 60, key: 2.6, env: 0.5, hs: 1.75 } },

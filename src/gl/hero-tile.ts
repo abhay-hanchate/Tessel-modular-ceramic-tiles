@@ -36,7 +36,7 @@ export class HeroTile {
     this.solid.visible = !open
     this.kites.forEach(({ mesh, x, z }, i) => {
       mesh.visible = open
-      const k = 1 + amount * 1.05
+      const k = 1 + amount * 0.68
       const drift = Math.sin(time * 0.8 + i * 1.7) * 0.06 * amount
       mesh.position.set(x * k, drift + Math.sin(i * 2.4) * 0.22 * amount, z * k)
       mesh.rotation.set(Math.sin(i * 1.9) * 0.22 * amount, Math.sin(i * 3.1) * 0.18 * amount, Math.cos(i * 2.3) * 0.22 * amount)
