@@ -23,7 +23,7 @@ export function Rooms() {
   }, [])
 
   return (
-    <section ref={root} id="rooms" data-cover data-ink="ink-dark" className="ink-dark relative bg-porcelain min-[900px]:h-[420lvh] motion-reduce:h-auto!">
+    <section ref={root} id="rooms" data-cover data-ink="ink-dark" className="ink-dark relative bg-porcelain [--soft:var(--color-celadon)] min-[900px]:h-[420lvh] motion-reduce:h-auto!">
       <div className="overflow-hidden min-[900px]:sticky min-[900px]:top-0 min-[900px]:h-lvh motion-reduce:static! motion-reduce:h-auto!">
         <div ref={strip} className="flex flex-col gap-14 px-5 py-24 min-[900px]:h-full min-[900px]:w-max min-[900px]:flex-row min-[900px]:items-center min-[900px]:gap-0 min-[900px]:py-0 min-[900px]:pr-[10vw] min-[900px]:pl-10 motion-reduce:w-full! motion-reduce:flex-col! motion-reduce:gap-14!">
           <div className="shrink-0 min-[900px]:w-[34vw]">
