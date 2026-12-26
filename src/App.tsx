@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Nav } from '@/components/Nav'
-import { Scene } from '@/components/Scene'
 import { startScroll } from '@/lib/motion'
 import { Builder } from '@/sections/Builder'
 import { End } from '@/sections/End'
@@ -13,6 +12,9 @@ import { Pattern } from '@/sections/Pattern'
 import { Rooms } from '@/sections/Rooms'
 import { Vault } from '@/sections/Vault'
 
+// The words arrive first; the 3D follows in its own file.
+const Scene = lazy(() => import('@/components/Scene').then((m) => ({ default: m.Scene })))
+
 export default function App() {
   const [ready, setReady] = useState(false)
   const [dark, setDark] = useState(false)
@@ -20,7 +22,9 @@ export default function App() {
 
   return (
     <>
-      <Scene onDark={setDark} onReady={() => setReady(true)} />
+      <Suspense>
+        <Scene onDark={setDark} onReady={() => setReady(true)} />
+      </Suspense>
       <Nav dark={dark} />
       <main className="relative">
         <Hero ready={ready} />
