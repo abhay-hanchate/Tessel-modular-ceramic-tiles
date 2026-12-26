@@ -24,9 +24,9 @@ const hash = (i: number, seed: number) => {
 const drift = (x: number, y: number, k: number) =>
   Math.sin(x * 0.17 + k * 1.7) * Math.cos(y * 0.21 - k) + Math.sin((x + y) * 0.11 + k * 2.3) * 0.7
 
-/** The customer's wall. Tiles past its edge go back to bare, unglazed clay. */
+/** The customer's wall. Tiles past its edge drop back and match the panel. */
 export const wall = (s: Pick<State, 'layout' | 'mix' | 'seed' | 'width' | 'height' | 'painted'>): Look => (t, i) => {
-  if (Math.abs(t.x) > s.width * HALF_M || Math.abs(t.y) > s.height * HALF_M) return { hex: '#dfe6e3', rough: 0.95, lift: -0.16 }
+  if (Math.abs(t.x) > s.width * HALF_M || Math.abs(t.y) > s.height * HALF_M) return { hex: '#b4cfc1', rough: 1, lift: -0.2 }
   if (s.painted[i]) return of(s.painted[i])
   const n = s.mix.length
   const r = hash(i, s.seed)
