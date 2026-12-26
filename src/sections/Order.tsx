@@ -53,16 +53,18 @@ export function Order() {
             <Flip className="max-w-[9ch] text-title">Hold one before you decide</Flip>
             <p className="mt-8 max-w-[36ch] text-lead leading-snug">Four full-size tiles in the post, free. Screens lie about glaze, so put them where they’ll live and look again at dusk.</p>
           </div>
-          {sent ? (
-            <div role="status" className="turn self-center">
+          {/* Both states share one grid cell, so confirming never changes the page height. */}
+          <div className="grid *:[grid-area:1/1]">
+          {sent && (
+            <div role="status" className="turn sticky top-[30lvh] self-start">
               <h3 className="text-[clamp(2rem,1.5rem+2vw,3.5rem)]">Thanks, {sent}</h3>
               <p className="mt-5 max-w-[36ch] text-lead leading-snug">
                 Your box: {samples.map((x) => glaze(x).name.toLowerCase()).join(', ')}.
               </p>
               <Button tone="soft" className="mt-8" onClick={() => setSent(null)}>Change the order</Button>
             </div>
-          ) : (
-            <form noValidate onSubmit={submit}>
+          )}
+            <form noValidate onSubmit={submit} inert={!!sent} className={sent ? 'invisible' : ''}>
               <fieldset>
                 <legend className="text-lead font-medium">Your four glazes</legend>
                 <div className="mt-5 grid max-w-[30rem] grid-cols-4 gap-x-4 gap-y-3 md:gap-x-7">
@@ -84,7 +86,7 @@ export function Order() {
               ))}
               <Button type="submit" className="mt-5">Order samples</Button>
             </form>
-          )}
+          </div>
         </div>
       </section>
       <section id="questions" data-cover data-ink="ink-dark" className="ink-dark relative bg-butter px-5 py-28 md:px-10 md:py-40">
