@@ -3,6 +3,7 @@ import { Nav } from '@/components/Nav'
 import { Scene } from '@/components/Scene'
 import { startScroll } from '@/lib/motion'
 import { Hero } from '@/sections/Hero'
+import { Pattern } from '@/sections/Pattern'
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -15,6 +16,7 @@ export default function App() {
       <Nav dark={dark} />
       <main className="relative">
         <Hero ready={ready} />
+        <Pattern />
       </main>
     </>
   )
