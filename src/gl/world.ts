@@ -294,6 +294,7 @@ export class World {
     u.uBend.value = S.bend < 0.0005 ? 0 : S.bend
     u.uArc.value = S.arc
     u.uDrop.value = S.drop
+    u.uFar.value = S.fogF + 4
     this.field.group.visible = S.drop < 33.9
 
     // Camera, with a small amount of parallax from the pointer.
