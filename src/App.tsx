@@ -7,6 +7,7 @@ import { Hero } from '@/sections/Hero'
 import { Kiln } from '@/sections/Kiln'
 import { Module } from '@/sections/Module'
 import { Pattern } from '@/sections/Pattern'
+import { Vault } from '@/sections/Vault'
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -23,6 +24,7 @@ export default function App() {
         <Module />
         <Kiln dark={dark} />
         <Glazes />
+        <Vault />
       </main>
     </>
   )
