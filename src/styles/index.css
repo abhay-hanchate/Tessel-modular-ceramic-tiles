@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/zalando-sans/wght.css';
+@import '@fontsource-variable/zalando-sans-expanded/wght.css';
+
+/* Every colour is a glaze or a kiln state. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-celadon: #b7d1c3;
+  --color-celadon-deep: #7fa994;
+  --color-oxblood: #4a0a18;
+  --color-oxblood-deep: #2a0510;
+  --color-porcelain: #edf2f0;
+  --color-cobalt: #1b3fa6;
+  --color-cobalt-deep: #0c1c52;
+  --color-butter: #efcf6b;
+  --color-ember: #ff8a3d;
+
+  --font-sans: 'Zalando Sans Variable', system-ui, sans-serif;
+  --font-display: 'Zalando Sans Expanded Variable', 'Zalando Sans Variable', system-ui, sans-serif;
+
+  --text-body: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+  --text-lead: clamp(1.25rem, 1.05rem + 0.85vw, 1.875rem);
+  --text-title: clamp(2.25rem, 1.2rem + 4.4vw, 5.75rem);
+  --text-giant: clamp(3.5rem, 1rem + 11vw, 14rem);
+
+  --ease-glaze: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-celadon);
+    color: var(--color-oxblood);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar { display: none; }
+  body { overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; line-height: 0.96; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, [role='button'], a, label { cursor: pointer; }
+  ::selection { background: var(--color-oxblood); color: var(--color-celadon); }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+}
