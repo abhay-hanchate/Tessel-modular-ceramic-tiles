@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Nav } from '@/components/Nav'
 import { Scene } from '@/components/Scene'
 import { startScroll } from '@/lib/motion'
+import { Builder } from '@/sections/Builder'
 import { Glazes } from '@/sections/Glazes'
 import { Hero } from '@/sections/Hero'
 import { Kiln } from '@/sections/Kiln'
@@ -27,6 +28,7 @@ export default function App() {
         <Glazes />
         <Vault />
         <Rooms />
+        <Builder />
       </main>
     </>
   )
