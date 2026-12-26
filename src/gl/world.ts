@@ -56,6 +56,9 @@ export class World {
   air = new Color('#b7d1c3')
   onLook: (name: LookName) => void = () => {}
   onHeat: (fire: number, heat: number) => void = () => {}
+  /** Fires when the backdrop crosses between light and dark, so text can swap ink. */
+  onTone: (dark: boolean) => void = () => {}
+  private dark = false
   paused = false
 
   private renderer: WebGLRenderer
@@ -83,6 +86,7 @@ export class World {
   private last = 0
   private slow = 0
   private frames = 0
+  private strikes = 0
   private level = 0
   private raf = 0
   private first = true
@@ -179,7 +183,9 @@ export class World {
     const dist = START.pz + 19
     const wide = 2 * Math.tan((this.fovFor(START.fov) * Math.PI) / 360) * dist * this.camera.aspect
     const ratio = (this.word.geometry.parameters as { width: number }).width
-    this.word.scale.setScalar((wide * 0.955) / ratio)
+    // On short, wide screens leave room above for the headline.
+    const tall = wide / this.camera.aspect
+    this.word.scale.setScalar(Math.min((wide * 0.955) / ratio, tall * 0.36))
   }
 
   private fovFor(f: number) {
@@ -217,6 +223,18 @@ export class World {
     this.measure()
   }
 
+  /** Frame a wall of w×h metres, clear of a control panel covering part of the screen. */
+  frameWall(w: number, h: number, panel: { right: number; bottom: number }) {
+    const M = 0.36 / 0.027 // world units per metre
+    const tan = Math.tan((this.fovFor(34) * Math.PI) / 360)
+    const freeX = 1 - panel.right, freeY = 1 - panel.bottom
+    const seen = Math.max((h * M * 1.16) / freeY, (w * M * 1.1) / freeX / this.camera.aspect)
+    const py = seen / (2 * tan)
+    const px = (panel.right / 2) * seen * this.camera.aspect
+    const pz = (panel.bottom / 2) * seen
+    for (const k of this.keys) if (k.el === '#build') Object.assign(k.s, { px, tx: px, py, pz: pz + 0.6, tz: pz })
+  }
+
   setGrout(hex: string) { this.groutColour.set(hex) }
 
   /** Which tile is under this screen point, when looking at the flat floor? */
@@ -228,8 +246,8 @@ export class World {
     return hit ? this.field.hit(hit.x, hit.z) : -1
   }
 
-  paint(look: Look, origin?: { x: number; y: number } | null, spread?: number) {
-    this.field.paint(look, origin, spread)
+  paint(look: Look, origin?: { x: number; y: number } | null, spread?: number, instant?: boolean) {
+    this.field.paint(look, origin, spread, instant)
   }
 
   /** Save the current frame, for downloading a wall. */
@@ -327,6 +345,8 @@ export class World {
     // Air and light.
     this.airNow.lerp(this.air, 1 - Math.exp(-dt * 3.5))
     this.bg.setRGB(S.r, S.g, S.b, SRGBColorSpace).lerp(this.airNow, S.air)
+    const dark = this.bg.r * 0.21 + this.bg.g * 0.72 + this.bg.b * 0.07 < 0.13
+    if (dark !== this.dark) this.onTone((this.dark = dark))
     const fog = this.scene.fog as Fog
     fog.color.copy(this.bg)
     fog.near = S.fogN
@@ -375,12 +395,15 @@ export class World {
 
   /** Give up resolution before giving up smoothness. */
   private tune(ms: number) {
-    if (ms > 200) return
+    // Ignore stalls and the first seconds, when shaders are still compiling.
+    if (ms > 200 || (this.field.uniforms.uTime.value as number) < 4) return
     this.slow += ms
     if (++this.frames < 50) return
     const avg = this.slow / this.frames
     this.slow = this.frames = 0
-    if (avg > 21 && this.level < LADDER.length - 1) {
+    this.strikes = avg > 21 ? this.strikes + 1 : 0
+    if (this.strikes > 1 && this.level < LADDER.length - 1) {
+      this.strikes = 0
       this.level++
       this.resize()
     }

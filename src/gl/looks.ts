@@ -1,4 +1,5 @@
 import { glaze } from '@/data/glazes'
+import type { State } from '@/lib/store'
 import type { Look, Tile } from './field'
 
 const noise = (x: number, y: number) =>
@@ -14,6 +15,33 @@ export const sea: Look = (t, i) => ({ hex: SEA[Math.floor(Math.abs(noise(t.x, t.
 
 /** Same floor, but every mirrored tile shows itself. */
 export const mirror: Look = (t, i) => (t.mirrored ? { ...of('oxblood'), lift: 0.12 } : sea(t, i))
+
+const HALF_M = 0.36 / 0.027 / 2
+const hash = (i: number, seed: number) => {
+  const s = Math.sin((i + 1) * 12.9898 + seed * 78.233) * 43758.5453
+  return s - Math.floor(s)
+}
+const drift = (x: number, y: number, k: number) =>
+  Math.sin(x * 0.17 + k * 1.7) * Math.cos(y * 0.21 - k) + Math.sin((x + y) * 0.11 + k * 2.3) * 0.7
+
+/** The customer's wall. Tiles past its edge go back to bare, unglazed clay. */
+export const wall = (s: Pick<State, 'layout' | 'mix' | 'seed' | 'width' | 'height' | 'painted'>): Look => (t, i) => {
+  if (Math.abs(t.x) > s.width * HALF_M || Math.abs(t.y) > s.height * HALF_M) return { hex: '#dfe6e3', rough: 0.95, lift: -0.16 }
+  if (s.painted[i]) return of(s.painted[i])
+  const n = s.mix.length
+  const r = hash(i, s.seed)
+  let k = 0
+  if (n > 1) {
+    if (s.layout === 'mirrors') k = t.mirrored ? 1 + Math.floor(r * (n - 1)) : 0
+    if (s.layout === 'scatter') k = r < 0.62 ? 0 : 1 + Math.floor(((r - 0.62) / 0.38) * (n - 1))
+    if (s.layout === 'drift') k = Math.floor(Math.min(0.999, Math.max(0, t.x / (s.width * HALF_M * 2) + 0.5 + (r - 0.5) * 0.42 + drift(t.x, t.y, s.seed) * 0.05)) * n)
+    if (s.layout === 'islands') {
+      const v = drift(t.x * 1.5, t.y * 1.5, s.seed)
+      k = v > 0.42 ? 1 : v < -0.75 && n > 2 ? 2 : v > 0.2 && n > 3 ? 3 : 0
+    }
+  }
+  return of(s.mix[Math.min(k, n - 1)])
+}
 
 export const solid = (id: string): Look => () => of(id)
 
