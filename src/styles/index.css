@@ -46,3 +46,48 @@
   ::selection { background: var(--color-oxblood); color: var(--color-celadon); }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
 }
+
+/* Ink and paper swap as the scene goes from daylight to kiln. */
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #4a0a18; }
+@property --paper { syntax: '<color>'; inherits: true; initial-value: #dcebe2; }
+
+@layer base {
+  :root {
+    --ink: var(--color-oxblood);
+    --ink-hover: #7a1a2c;
+    --paper: #e6f0ea;
+  }
+  .ink-dark { --ink: #4a0a18; --ink-hover: #7a1a2c; --paper: #e6f0ea; color: var(--ink); }
+  .ink-light { --ink: #ffe0c4; --ink-hover: #ffffff; --paper: #2a0510; color: var(--ink); }
+  .ink-mint { --ink: #cfe6d9; --ink-hover: #ffffff; --paper: #4a0a18; color: var(--ink); }
+}
+
+@layer utilities {
+  /* 60° ends */
+  .cut { clip-path: polygon(0.866rem 0, 100% 0, calc(100% - 0.866rem) 100%, 0 100%); }
+  .cut-sm { clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%); }
+  .cut-kite { clip-path: polygon(50% 0, 100% 30%, 50% 100%, 0 30%); }
+  .cut-panel { clip-path: polygon(0 0, calc(100% - 2.6rem) 0, 100% 4.5rem, 100% 100%, 2.6rem 100%, 0 calc(100% - 4.5rem)); }
+}
+
+.fold[data-state='open'] { animation: fold-in 0.45s var(--ease-glaze); }
+.fold[data-state='closed'] { animation: fold-in 0.3s var(--ease-glaze) reverse; }
+@keyframes fold-in { from { height: 0; opacity: 0; } to { height: var(--radix-accordion-content-height); } }
+
+/* SplitText masks clip descenders without this. */
+.split-line { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Room photographs lean at 60° so each one tucks into the next. */
+@media (width >= 900px) {
+  .slant { clip-path: polygon(calc(68lvh * 0.23) 0, 100% 0, calc(100% - 68lvh * 0.23) 100%, 0 100%); }
+}
+@media (width < 900px) { .slant { clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%); } }
+
+.turn { animation: turn 0.9s var(--ease-glaze); transform-origin: 50% 100%; }
+@keyframes turn { from { transform: perspective(900px) rotateX(-90deg) translateY(20%); opacity: 0; } }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
