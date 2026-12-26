@@ -5,3 +5,5 @@ dist
 *.log
 .env*
 .playwright-mcp
+studio/out
+studio/public/weights
