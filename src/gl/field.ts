@@ -24,7 +24,7 @@ export class Field {
   readonly rand: Float32Array
   readonly heroIndex: number
   readonly uniforms: Uniforms = {
-    uTime: { value: 0 }, uFlip: { value: 0.95 }, uWave: { value: 0 }, uBend: { value: 0 },
+    uFar: { value: 99 }, uTime: { value: 0 }, uFlip: { value: 0.95 }, uWave: { value: 0 }, uBend: { value: 0 },
     uAssemble: { value: 0 }, uRadius: { value: 0 }, uDrop: { value: 0 }, uHero: { value: 0 },
     uArc: { value: 2.5 }, uCursor: { value: new Vector4(999, 999, 0, 0) },
   }

@@ -16,7 +16,7 @@ attribute vec4 iPlace;   // x, z, rotation, random
 attribute vec4 iFrom;    // glaze rgb, lift
 attribute vec4 iTo;
 attribute vec4 iTime;    // flip start, roughness from, roughness to, is hero
-uniform float uTime, uFlip, uWave, uBend, uAssemble, uRadius, uDrop, uHero, uArc;
+uniform float uFar, uTime, uFlip, uWave, uBend, uAssemble, uRadius, uDrop, uHero, uArc;
 uniform vec4 uCursor;
 varying vec2 vLocal; varying vec3 vGlaze; varying vec4 vSurf; varying vec3 vTx, vTz;
 
@@ -25,6 +25,18 @@ vec3 spin(vec3 v, vec3 k, float a){ float c = cos(a), s = sin(a); return v*c + c
 void placeTile(in vec3 pos, in vec3 nor, out vec3 P, out vec3 N){
   float rnd = iPlace.w;
   vec2 at = iPlace.xy;
+
+  // Out of frame or lost in the fog: collapse the tile before doing any real work.
+  if (uBend < 1e-4 && uAssemble > .999) {
+    vec4 q = projectionMatrix*viewMatrix*vec4(at.x, -uDrop, at.y, 1.);
+    float w = max(q.w, 0.);
+    if (q.w < -5. || q.w > uFar || abs(q.x) > w + 6.*projectionMatrix[0][0] || abs(q.y) > w + 8.*projectionMatrix[1][1]) {
+      P = vec3(0., -500., 0.); N = vec3(0., 1., 0.);
+      vLocal = vec2(0.); vGlaze = vec3(0.); vSurf = vec4(1.); vTx = vec3(1., 0., 0.); vTz = vec3(0., 0., 1.);
+      return;
+    }
+  }
+
   float cr = cos(iPlace.z), sr = sin(iPlace.z);
   vec3 p = vec3(pos.x*cr + pos.z*sr, pos.y, -pos.x*sr + pos.z*cr);
   vec3 n = vec3(nor.x*cr + nor.z*sr, nor.y, -nor.x*sr + nor.z*cr);
