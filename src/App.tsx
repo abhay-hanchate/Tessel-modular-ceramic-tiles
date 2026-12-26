@@ -3,6 +3,7 @@ import { Nav } from '@/components/Nav'
 import { Scene } from '@/components/Scene'
 import { startScroll } from '@/lib/motion'
 import { Hero } from '@/sections/Hero'
+import { Module } from '@/sections/Module'
 import { Pattern } from '@/sections/Pattern'
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
       <main className="relative">
         <Hero ready={ready} />
         <Pattern />
+        <Module />
       </main>
     </>
   )
