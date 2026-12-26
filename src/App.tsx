@@ -7,6 +7,7 @@ import { Glazes } from '@/sections/Glazes'
 import { Hero } from '@/sections/Hero'
 import { Kiln } from '@/sections/Kiln'
 import { Module } from '@/sections/Module'
+import { Order } from '@/sections/Order'
 import { Pattern } from '@/sections/Pattern'
 import { Rooms } from '@/sections/Rooms'
 import { Vault } from '@/sections/Vault'
@@ -29,6 +30,7 @@ export default function App() {
         <Vault />
         <Rooms />
         <Builder />
+        <Order />
       </main>
     </>
   )
