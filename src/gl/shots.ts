@@ -47,7 +47,7 @@ export const KEYS: Key[] = [
 
   // Kiln.
   { el: '#kiln', at: 0, s: { explode: 0, fire: 0, heat: 0, ...rgb('#cdb9a8'), px: -1.7, tx: -1.7, py: 15.4, pz: 7.6, ry: 0.9, rx: 0.5, drop: 60, key: 2.6, env: 0.5, hs: 1.75 } },
-  { el: '#kiln', at: 0.3, s: { fire: 0.32, ry: 1.3, rx: 0.62, ...rgb('#8d5a45') } },
+  { el: '#kiln', at: 0.3, s: { fire: 0.32, ry: 1.3, rx: 0.62, ...rgb('#cf9478') } },
   { el: '#kiln', at: 0.48, s: { fire: 0.52, heat: 0.12, ry: 1.7, ...rgb('#3c1410'), key: 1.5, env: 0.3, vig: 0.4 } },
   { el: '#kiln', at: 0.74, s: { fire: 0.9, heat: 1, ry: 2.3, rx: 0.72, ...rgb('#230608'), key: 0.35, env: 0.1, fill: 0.1, bloom: 0.42, vig: 0.6, hs: 1.55, pz: 6.9, py: 15.1 } },
   { el: '#kiln', at: 1, s: { fire: 1, heat: 0, ry: 3.3, rx: 0.55, ...rgb('#b7d1c3'), key: 3, env: 0.62, fill: 0.5, bloom: 0, vig: 0.12, hs: 1.75, pz: 7.6, py: 15.4 } },

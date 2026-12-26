@@ -56,10 +56,11 @@
     --ink: var(--color-oxblood);
     --ink-hover: #7a1a2c;
     --paper: #e6f0ea;
+    --soft: #dfebe4;
   }
-  .ink-dark { --ink: #4a0a18; --ink-hover: #7a1a2c; --paper: #e6f0ea; color: var(--ink); }
-  .ink-light { --ink: #ffe0c4; --ink-hover: #ffffff; --paper: #2a0510; color: var(--ink); }
-  .ink-mint { --ink: #cfe6d9; --ink-hover: #ffffff; --paper: #4a0a18; color: var(--ink); }
+  .ink-dark { --ink: #4a0a18; --ink-hover: #7a1a2c; --paper: #e6f0ea; --soft: #dfebe4; color: var(--ink); }
+  .ink-light { --ink: #ffe0c4; --ink-hover: #ffffff; --paper: #2a0510; --soft: #54201c; color: var(--ink); }
+  .ink-mint { --ink: #cfe6d9; --ink-hover: #ffffff; --paper: #4a0a18; --soft: #732236; color: var(--ink); }
 }
 
 @layer utilities {
