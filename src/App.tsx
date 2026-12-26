@@ -7,6 +7,7 @@ import { Hero } from '@/sections/Hero'
 import { Kiln } from '@/sections/Kiln'
 import { Module } from '@/sections/Module'
 import { Pattern } from '@/sections/Pattern'
+import { Rooms } from '@/sections/Rooms'
 import { Vault } from '@/sections/Vault'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <Kiln dark={dark} />
         <Glazes />
         <Vault />
+        <Rooms />
       </main>
     </>
   )
