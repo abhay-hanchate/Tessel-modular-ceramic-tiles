@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "studio": "vite --config studio/vite.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/zalando-sans": "^6.0.0",
@@ -31,6 +32,7 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "oidn-webgpu": "^0.7.1",
     "tailwindcss": "^4.3.5",
     "three-gpu-pathtracer": "^0.0.31",
     "three-mesh-bvh": "^0.10.1",
