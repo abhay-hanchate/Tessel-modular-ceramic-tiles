@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Nav } from '@/components/Nav'
 import { Scene } from '@/components/Scene'
 import { startScroll } from '@/lib/motion'
+import { Glazes } from '@/sections/Glazes'
 import { Hero } from '@/sections/Hero'
 import { Kiln } from '@/sections/Kiln'
 import { Module } from '@/sections/Module'
@@ -21,6 +22,7 @@ export default function App() {
         <Pattern />
         <Module />
         <Kiln dark={dark} />
+        <Glazes />
       </main>
     </>
   )
